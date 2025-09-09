@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Sistema de notas</title>
+        <link rel="stylesheet" href="index.css">
+         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+        <script lang="JavaScript"> 
+            function Nota3(){
+                let nome= window.prompt("Qual o nome do aluno(a)?");
+                let materia= window.prompt("Qual o nome da matéria que você quer saber?")
+                let nota1= Number(window.prompt("Qual foi sua nota final no 1° trimestre? (0-10)"));
+                let nota2= Number(window.prompt("Qual foi sua nota final no 2° trimestre? (0-10)"));
+                let necessario= (6*3) - (nota1 + nota2);
+                let res= document.getElementById("resultado");
+
+                if (necessario <= 0){
+                    res.innerHTML= `<p> O aluno(a) <mark>${nome}</mark> já está <strong>aprovado</strong> com as notas <mark>${nota1}</mark> e <mark>${nota2}</mark> em <mark>${materia}</mark>.</p>`;
+                }else if (necessario > 10){
+                    res.innerHTML= `<p> O aluno(a) <mark>${nome}</mark> precisaria tirar <mark>${necessario.toFixed(1)}</mark>, mas como o trimestre vale apenas 10, ele está <strong>reprovado</strong> em <mark>${materia}</mark>.</p>`;
+                }else{
+                    res.innerHTML= `<p> O aluno(a) <mark>${nome}</mark> precisará tirar pelo menos <mark>${necessario.toFixed(1)}</mark> em <mark>${materia}</mark> no 3° trimestre para ser aprovado.</p>`;
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="titulo">
+        <h1>Sistema de notas</h1> <br> <h2>para escolas estaduais</h2>
+        </div>
+        <button onclick="Nota3()"> Calcular 3° trimestre </button>
+
+        <section id="resultado"></section>
+    </body>
+</html>
